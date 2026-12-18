@@ -18,7 +18,7 @@
 <title>Mia's Timetable</title>
 <style>
 /* ==========================================================
-   COLLEGE TIMETABLE (Holly, Mia and Nicole)
+   COLLEGE TIMETABLE (Holly, Mia, Nicole and Spencer)
    One design for all three apps. Each person has their own colours below;
    the <html data-me="..."> tag picks whose app this is.
    ========================================================= */
@@ -33,6 +33,7 @@
   --grad-header: linear-gradient(118deg, #12382d 0%, #1b4a39 58%, #76213d 145%);
   --grad-accent: linear-gradient(135deg, #173f32, #245a45);
   --grad-lesson: linear-gradient(135deg, #842746, #5a1831);
+  --grad-id: linear-gradient(120deg, #173f32 0%, #173f32 45%, #842746 100%);
   --grad-alt: linear-gradient(135deg, #a8395b, #7a2443);
   --grad-alt2: linear-gradient(135deg, #245a45, #173f32);
   --grad-free: linear-gradient(135deg, #f8dce4, #f2c5d2);
@@ -55,6 +56,7 @@
   --grad-header: linear-gradient(118deg, #3d1222 0%, #5e1a33 55%, #c9758f 150%);
   --grad-accent: linear-gradient(135deg, #4a1628, #6b1d38);
   --grad-lesson: linear-gradient(135deg, #8a2a4a, #5a1831);
+  --grad-id: var(--grad-lesson);
   --grad-alt: linear-gradient(135deg, #b5476a, #8f2d50);
   --grad-alt2: linear-gradient(135deg, #c2577a, #9b3459);
   --grad-free: linear-gradient(135deg, #fde8ef, #f8cbd8);
@@ -77,6 +79,7 @@
   --grad-header: linear-gradient(118deg, #0b1033 0%, #141b4d 55%, #3a59a8 150%);
   --grad-accent: linear-gradient(135deg, #121a45, #26337a);
   --grad-lesson: linear-gradient(135deg, #26337a, #141b4d);
+  --grad-id: var(--grad-lesson);
   --grad-alt: linear-gradient(135deg, #4767b8, #2f4a8f);
   --grad-alt2: linear-gradient(135deg, #6c63b5, #4b4590);
   --grad-free: linear-gradient(135deg, #ffffff, #edf1fb);
@@ -91,9 +94,34 @@
   --bg-grad: linear-gradient(145deg, #fbfcff 0%, #f3f5fb 52%, #f7f9fe 100%);
 }
 
+/* Spencer: sunset yellow and blue */
+:root[data-me="spencer"], [data-theme="spencer"] {
+  --lesson: #1f4e9c; --lesson-deep: #12305f;
+  --accent: #12305f; --now: #b35500;
+  --soft: #fde3a7; --soft-light: #fff6df; --border: #eadfc6;
+  --ink: #1b2233; --muted: #5c6475; --legend-ink: #4a5263; --focus: #f0a63a;
+  --grad-header: linear-gradient(118deg, #0f2a57 0%, #1f4e9c 55%, #f29e2e 140%);
+  --grad-accent: linear-gradient(135deg, #12305f, #1f4e9c);
+  --grad-lesson: linear-gradient(135deg, #2a5fb8, #1a3f80);
+  --grad-alt: linear-gradient(135deg, #b8590a, #8f4204);
+  --grad-alt2: linear-gradient(135deg, #2f7a8c, #1d5563);
+  --grad-id: linear-gradient(120deg, #1f4e9c 0%, #1f4e9c 45%, #b35a0b 100%);
+  --grad-free: linear-gradient(135deg, #fff8e6, #ffe9b3);
+  --free-border: #1f4e9c; --free-ink: #12305f; --wfree: #fff0c7;
+  --grad-status-free: linear-gradient(135deg, #b35a0b, #8a3f03);
+  --grad-status-placement: linear-gradient(135deg, #12305f, #8a3f03);
+  --grad-soon: linear-gradient(135deg, #0f2a57, #1f4e9c);
+  --stripes: repeating-linear-gradient(135deg, #fff 0 12px, #ffefc2 12px 24px);
+  --halo-lesson: #234f9a; --halo-alt: #a14c08; --halo-alt2: #275f6c; --halo-free: #fff1cf;
+  --grid-line: rgba(226, 205, 160, .6); --deco: rgba(253, 227, 167, .2); --clock: #fde9bf;
+  --bg: #fbf6ec; --glow-1: rgba(253, 214, 140, .55); --glow-2: rgba(31, 78, 156, .08);
+  --bg-grad: linear-gradient(145deg, #fffdf7 0%, #fbf6ec 52%, #fdf9f0 100%);
+}
+
 /* ---------- Settings shared by everyone ---------- */
 :root {
   --card: rgba(255, 255, 255, .9);
+  --ctime: 40px;   /* width of the times column on the Friends grid */
   --shadow-sm: 0 4px 12px rgba(40, 24, 48, .055);
   --shadow-md: 0 12px 28px rgba(40, 24, 48, .085);
   --radius-lg: 22px;
@@ -164,6 +192,8 @@ header h1 {
 [data-me="nicole"] .deco.d1 { top: -18px; font-size: 120px; transform: rotate(12deg); right: 7%; }
 [data-me="nicole"] .deco.d2 { bottom: -46px; font-size: 130px; transform: rotate(-10deg); right: 30%; }
 [data-me="nicole"] .deco.d3 { display: block; right: 22%; top: 18px; font-size: 34px; color: rgba(219, 227, 246, .3); }
+[data-me="spencer"] .deco::before { content: "✹"; }
+[data-me="spencer"] .deco.d1 { top: -30px; font-size: 130px; transform: rotate(10deg); }
 
 /* ---------- Messages (data problems, crash screen) ---------- */
 .notice {
@@ -435,7 +465,7 @@ header h1 {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--grad-lesson);
+  background: var(--grad-id, var(--grad-lesson));
   color: #fff;
   font-family: var(--font-display);
   font-size: 20px;
@@ -450,7 +480,7 @@ header h1 {
 .compare { display: grid; gap: 6px; padding: 14px 10px; }
 .ctimes { height: calc(var(--chour) * var(--hours)); }
 .ccol { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.chead { display: flex; align-items: center; justify-content: center; height: 30px; overflow: hidden; border-radius: 9px; background: var(--grad-lesson); color: #fff; font-size: 14px; font-weight: 800; white-space: nowrap; }
+.chead { display: flex; align-items: center; justify-content: center; height: 30px; overflow: hidden; border-radius: 9px; background: var(--grad-id, var(--grad-lesson)); color: #fff; font-size: 14px; font-weight: 800; white-space: nowrap; }
 .cblocks { position: relative; height: calc(var(--chour) * var(--hours)); }
 .wb.cb { font-size: 11px; }
 .wb.cb.lesson strong { font-size: 14px; }
@@ -520,6 +550,8 @@ footer {
   .wb.placement { font-size: 9px; }
   .wb.cb.lesson strong { font-size: 13px; }
   .wb.cb .subj { font-size: 9px; }
+  .chead { font-size: 13px; }
+  :root { --ctime: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
@@ -635,7 +667,7 @@ footer {
 
 /* =========================================================
    WHOSE APP THIS IS
-   Set by data-me on the <html> tag at the very top ("holly", "mia" or "nicole").
+   Set by data-me on the <html> tag at the very top ("holly", "mia", "nicole" or "spencer").
    ========================================================= */
 const ME_ID = (document.documentElement.dataset.me || "").toLowerCase();
 
@@ -705,6 +737,30 @@ const PEOPLE = [
       { day: 3, start: "11:00", end: "12:00", room: "W118", teacher: "Leena Karim" },
       { day: 3, start: "12:00", end: "13:00", room: "W118", teacher: "Leena Karim" },
       { day: 3, start: "14:00", end: "15:00", room: "W111", teacher: "Leena Karim" },
+    ],
+  },
+  {
+    id: "spencer",
+    name: "Spencer",
+    course: "T Level Digital Software Development, Year 1",
+    dayStart: "09:00",
+    dayEnd: "16:00",
+    mainSubject: "Software Dev",
+    lessons: [
+      { day: 0, start: "09:00", end: "11:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 0, start: "12:00", end: "14:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 0, start: "15:00", end: "16:00", room: "W211", teacher: "Sara John" },
+      { day: 1, type: "placement", start: "09:00", end: "13:00" },
+      { day: 1, type: "placement", start: "14:00", end: "16:00" },
+      { day: 2, start: "11:00", end: "12:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 2, start: "12:00", end: "13:00", teacher: "Price", subject: "Tutorial" },   // room not known yet: add  room: "W..."
+      { day: 2, start: "14:00", end: "16:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 3, start: "09:00", end: "11:00", room: "W211", teacher: "Sara John" },
+      { day: 3, start: "11:00", end: "13:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 3, start: "14:00", end: "15:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 3, start: "15:00", end: "16:00", room: "W211", teacher: "Sara John" },
+      { day: 4, start: "09:00", end: "11:00", room: "W211", teacher: "Sara John" },
+      { day: 4, start: "12:00", end: "14:00", room: "W206", teacher: "Simon Phillips" },
     ],
   },
 ];
@@ -1092,11 +1148,11 @@ function smallBlocks(P, d, now, range, unit, compact) {
     const across = isNow ? `<span class="now-across" style="top:clamp(0px, calc(var(${unit}) * ${(now.mins - b.s) / 60} - ${inset}px), calc(100% - 2px))"></span>` : "";
     const cls = `wb ${b.type}${b.altCls || ""}${isNow ? " now" : ""}${compact ? " cb" : ""}`;
     if (b.type === "lesson") {
-      const time = compact ? `${fmt(b.s)} to ${fmt(b.e)}` : fmt(b.s);
+      const time = compact ? `${fmt(b.s)}–${fmt(b.e)}` : fmt(b.s);
       const subj = compact && b.alt ? `<span class="t subj">${b.subject}</span>` : "";
       return `<div class="${cls}" style="${pos}">${across}<strong class="t">${b.room}</strong><span class="t">${time}</span>${subj}</div>`;
     }
-    if (b.type === "placement") return `<div class="${cls}" style="${pos}">${across}<span class="t">Placement</span><span class="t">${fmt(b.s)}${compact ? ` to ${fmt(b.e)}` : ""}</span></div>`;
+    if (b.type === "placement") return `<div class="${cls}" style="${pos}">${across}<span class="t">Placement</span><span class="t">${fmt(b.s)}${compact ? `–${fmt(b.e)}` : ""}</span></div>`;
     return `<div class="${cls}" style="${pos}">${across}<span class="t">${dayOff ? "Day off" : "Free"}</span></div>`;
   }).join("");
 }
@@ -1217,7 +1273,7 @@ function renderFriends(now) {
   const hoursShown = (range.e - range.s) / 60;
   const box = $("compare");
   box.style.setProperty("--hours", hoursShown);
-  box.style.gridTemplateColumns = `40px repeat(${people.length}, minmax(0, 1fr))`;
+  box.style.gridTemplateColumns = `var(--ctime) repeat(${people.length}, minmax(0, 1fr))`;
   let times = "";
   for (let h = 0; h <= hoursShown; h++) {
     times += `<span style="top:calc(var(--chour) * ${h})">${fmt(range.s + h * 60)}</span>`;
@@ -1234,7 +1290,8 @@ function renderFriends(now) {
   // Free together
   $("togetherTitle").textContent = `Free together ${isToday ? "today" : `on ${DAY_NAMES[d]}`}`;
   const groups = [];
-  if (FRIENDS.length >= 2) groups.push({ title: FRIENDS.length === 2 ? "All three of you" : "Everyone", people });
+  const allTitle = ["", "", "All three of you", "All four of you", "All five of you"][FRIENDS.length] || "Everyone";
+  if (FRIENDS.length >= 2) groups.push({ title: allTitle, people });
   for (const F of FRIENDS) groups.push({ title: `You & ${F.name}`, people: [ME, F] });
   $("together").innerHTML = groups.map(g => {
     const r = freeTogether(g.people, d);
